@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="fastk1 — the monogram">
+  <!-- Concept: wordmark. A forward-leaning "k1" with three speed chevrons.
+       Reads instantly at 32px; the only logo in the set that names the package. -->
+  <defs>
+    <linearGradient id="tile3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1A2B"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#tile3)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="95.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <g transform="skewX(-8)">
+    <text x="150" y="318" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+          font-size="230" font-weight="800" letter-spacing="-8" fill="#E2E8F0">k<tspan fill="#22D3EE">1</tspan></text>
+  </g>
+  <!-- speed chevrons -->
+  <g stroke="#F59E0B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M368 226 L392 256 L368 286"/>
+    <path d="M398 226 L422 256 L398 286"/>
+    <path d="M428 226 L452 256 L428 286" opacity="0.45"/>
+  </g>
+</svg>

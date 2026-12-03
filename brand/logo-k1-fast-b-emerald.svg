@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="fastk1 — emerald">
+  <!-- B · Emerald — fresh, terminal-green energy -->
+  <defs>
+    <linearGradient id="tileB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1A16"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#tileB)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="95.5" fill="none" stroke="#1B2E27" stroke-width="2"/>
+  <g stroke="#10B981" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M92 216 L120 256 L92 296" opacity="0.35"/>
+    <path d="M126 216 L154 256 L126 296" opacity="0.65"/>
+    <path d="M160 216 L188 256 L160 296"/>
+  </g>
+  <g transform="skewX(-8)">
+    <text x="212" y="322" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+          font-size="210" font-weight="800" letter-spacing="-6" fill="#E2E8F0">k<tspan fill="#34D399">1</tspan></text>
+  </g>
+</svg>

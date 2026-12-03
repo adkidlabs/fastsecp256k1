@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="fastk1 — the keyspace">
+  <!-- Concept: scanning the keyspace. Sixteen candidate keys, one hit.
+       The amber tile is the key you're looking for. -->
+  <defs>
+    <linearGradient id="tile4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1A2B"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#tile4)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="95.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <g>
+    <!-- 4x4 grid of keys -->
+    <g fill="#132033">
+      <rect x="116" y="116" width="56" height="56" rx="14"/>
+      <rect x="192" y="116" width="56" height="56" rx="14"/>
+      <rect x="268" y="116" width="56" height="56" rx="14"/>
+      <rect x="344" y="116" width="56" height="56" rx="14"/>
+      <rect x="116" y="192" width="56" height="56" rx="14"/>
+      <rect x="268" y="192" width="56" height="56" rx="14"/>
+      <rect x="344" y="192" width="56" height="56" rx="14"/>
+      <rect x="116" y="268" width="56" height="56" rx="14"/>
+      <rect x="192" y="268" width="56" height="56" rx="14"/>
+      <rect x="344" y="268" width="56" height="56" rx="14"/>
+      <rect x="116" y="344" width="56" height="56" rx="14"/>
+      <rect x="192" y="344" width="56" height="56" rx="14"/>
+      <rect x="268" y="344" width="56" height="56" rx="14"/>
+    </g>
+    <!-- in-progress checks -->
+    <rect x="192" y="192" width="56" height="56" rx="14" fill="none" stroke="#22D3EE" stroke-width="7"/>
+    <rect x="268" y="268" width="56" height="56" rx="14" fill="none" stroke="#22D3EE" stroke-width="7" opacity="0.55"/>
+    <!-- the hit -->
+    <rect x="344" y="344" width="56" height="56" rx="14" fill="#F59E0B"/>
+    <circle cx="372" cy="372" r="7" fill="#0B1220"/>
+    <rect x="354" y="382" width="36" height="6" rx="3" fill="#0B1220" opacity="0.8"/>
+  </g>
+</svg>

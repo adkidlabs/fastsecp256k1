@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="fastk1 — fast secp256k1 sequential key and address generation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101018"/>
+      <stop offset="1" stop-color="#0A0A0F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <!-- faint grid, keyspace texture -->
+  <g fill="#1B1B26">
+    <circle cx="140" cy="560" r="4"/><circle cx="220" cy="560" r="4"/><circle cx="300" cy="560" r="4"/><circle cx="380" cy="560" r="4"/>
+    <circle cx="140" cy="480" r="4"/><circle cx="220" cy="480" r="4"/><circle cx="300" cy="480" r="4"/>
+    <circle cx="140" cy="400" r="4"/><circle cx="220" cy="400" r="4"/>
+    <circle cx="140" cy="320" r="4"/>
+  </g>
+  <!-- logo mark (Monochrome Ice, on its tile) -->
+  <g transform="translate(120 128) scale(0.75)">
+    <rect x="16" y="16" width="480" height="480" rx="96" fill="#101018"/>
+    <rect x="16.5" y="16.5" width="479" height="479" rx="95.5" fill="none" stroke="#232330" stroke-width="2"/>
+    <g stroke="#E2E8F0" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M92 216 L120 256 L92 296" opacity="0.25"/>
+      <path d="M126 216 L154 256 L126 296" opacity="0.55"/>
+      <path d="M160 216 L188 256 L160 296" opacity="0.9"/>
+    </g>
+    <g transform="skewX(-8)">
+      <text x="212" y="322" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+            font-size="210" font-weight="800" letter-spacing="-6" fill="#F1F5F9">k<tspan fill="#FFFFFF">1</tspan></text>
+    </g>
+  </g>
+  <!-- name + one-liner -->
+  <text x="620" y="270" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="96" font-weight="800" letter-spacing="-2" fill="#F1F5F9">fastk1</text>
+  <text x="622" y="340" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="34" font-weight="500" fill="#94A3B8">Fast secp256k1 sequential key &amp; address generation</text>
+  <text x="622" y="392" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="34" font-weight="500" fill="#94A3B8">in portable C — no dependencies</text>
+  <!-- install chip -->
+  <rect x="620" y="440" width="420" height="72" rx="14" fill="#17171F" stroke="#2A2A36" stroke-width="2"/>
+  <text x="650" y="488" font-family="ui-monospace, Menlo, monospace" font-size="30" fill="#E2E8F0">pip install fastk1</text>
+  <!-- platform line -->
+  <text x="620" y="560" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#64748B">macOS arm64 · Linux x86_64 / aarch64 · CPython 3.9–3.13 · MIT</text>
+</svg>
