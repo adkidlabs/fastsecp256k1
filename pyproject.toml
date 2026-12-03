@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "cffi>=1.15"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastk1"
+version = "0.3.0"
+description = "Fast secp256k1 sequential key and address generation for Apple Silicon and Linux x86_64"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "fastsecp256k1 contributors" }]
+keywords = [
+    "secp256k1", "bitcoin", "cryptography", "ecdsa",
+    "apple-silicon", "arm64", "benchmark", "keygen",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = ["cffi>=1.15"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/adkidlabs/fastsecp256k1"
+Repository = "https://github.com/adkidlabs/fastsecp256k1"
+Issues = "https://github.com/adkidlabs/fastsecp256k1/issues"
+Changelog = "https://github.com/adkidlabs/fastsecp256k1/blob/main/HISTORY.md"
+
+[tool.setuptools]
+packages = ["fastk1"]
+
+[tool.setuptools.package-dir]
+fastk1 = "python/fastk1"
+
+[tool.setuptools.package-data]
+fastk1 = ["libfastk1.dylib", "libfastk1.so"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

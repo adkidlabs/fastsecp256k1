@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: C tests (make test)
+        run: make test
+
+      - name: Install package (builds the C lib via make)
+        run: python -m pip install .[test]
+
+      - name: Python tests (pytest)
+        run: pytest tests/ -q
+
+      - name: Import from a clean directory (wheel layout check)
+        run: |
+          cd /tmp
+          python -c "
+          from fastk1 import generate_addresses
+          assert generate_addresses(b'\x00'*31 + b'\x01', 1, addr_type='p2pkh')[0] == '1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH'
+          print('installed package OK')
+          "

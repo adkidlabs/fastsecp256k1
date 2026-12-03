@@ -1,0 +1,32 @@
+# build artifacts
+build/
+dist/
+*.egg-info/
+*.o
+*.a
+*.dylib
+*.so
+
+# compiled C test/bench binaries (extensionless)
+tests/test_field
+tests/test_group
+tests/test_ecmult
+tests/test_walker
+tests/test_address
+bench/bench_walker
+bench/bench_mt
+bench/bench_address
+bench/bench_scaling
+bench/bench_profile
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# the compiled lib lands here during packaging (git must not track it)
+python/fastk1/libfastk1.dylib
+python/fastk1/libfastk1.so
+
+# mac
+.DS_Store
