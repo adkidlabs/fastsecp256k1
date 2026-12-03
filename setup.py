@@ -15,7 +15,7 @@ import platform
 import shutil
 import subprocess
 
-from setuptools import setup
+from setuptools import Extension, setup
 from setuptools.command.build_py import build_py
 
 
@@ -51,4 +51,17 @@ class BDistWheelCommand(bdist_wheel):
 
 cmdclass["bdist_wheel"] = BDistWheelCommand
 
-setup(cmdclass=cmdclass)
+# A tiny real extension marks the distribution as "has binary extensions", so
+# every wheel file (including package_data) is placed under platlib with
+# Root-Is-Purelib: false — required by auditwheel/PyPI for wheels that carry a
+# compiled library.
+setup(
+    cmdclass=cmdclass,
+    ext_modules=[
+        Extension(
+            "fastk1._fastk1_binary_marker",
+            sources=["src/binary_marker.c"],
+            extra_compile_args=["-O1"],
+        )
+    ],
+)

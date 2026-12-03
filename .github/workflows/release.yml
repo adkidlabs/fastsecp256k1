@@ -26,6 +26,12 @@ jobs:
         env:
           CIBW_ARCHS_LINUX: "x86_64 aarch64"
           CIBW_ARCHS_MACOS: "arm64"
+          # cibuildwheel 2.23.3 pins a manylinux2014 image tag that quay has
+          # deleted — point at the maintained manylinux_2_28 images instead
+          CIBW_MANYLINUX_X86_64_IMAGE: quay.io/pypa/manylinux_2_28_x86_64:latest
+          CIBW_MANYLINUX_AARCH64_IMAGE: quay.io/pypa/manylinux_2_28_aarch64:latest
+          # EOL python + non-CPython builds off by default here
+          CIBW_BUILD: "cp39-* cp310-* cp311-* cp312-* cp313-*"
           CIBW_TEST_COMMAND: >-
             python -c "from fastk1 import generate_addresses; assert generate_addresses(bytes(31) + b'\x01', 1, addr_type='p2pkh')[0] == '1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH'; print('wheel OK')"
 
