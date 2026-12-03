@@ -1,8 +1,13 @@
-"""Build hook: compiles the C library with `make` before packaging.
+"""Build hooks: compile the C library with `make`, tag the wheel as platform-specific.
 
-All project metadata lives in pyproject.toml (PEP 621). This file only exists
-so `build_py` can compile libfastk1 (dylib/so) from the bundled C sources —
-users never need a pre-built library; the wheel carries the compiled one.
+All project metadata lives in pyproject.toml (PEP 621). This file only exists so:
+
+1. `build_py` compiles libfastk1 (dylib/so) from the bundled C sources before
+   packaging — users never need a pre-built library; the wheel carries the compiled one.
+2. `bdist_wheel` tags the wheel as platform-specific. The compiled library is shipped
+   as package_data (cffi ABI mode, dlopen'd at runtime), which setuptools would
+   otherwise tag `py3-none-any` (pure) — and cibuildwheel/PyPI reject a compiled
+   library inside a pure wheel.
 """
 
 import os
@@ -30,4 +35,20 @@ class BuildPyCommand(build_py):
         super().run()
 
 
-setup(cmdclass={"build_py": BuildPyCommand})
+cmdclass = {"build_py": BuildPyCommand}
+
+try:  # setuptools >= 70.1 ships bdist_wheel itself
+    from setuptools.command.bdist_wheel import bdist_wheel
+except ImportError:  # older toolchains: it comes from the wheel package
+    from wheel.bdist_wheel import bdist_wheel
+
+
+class BDistWheelCommand(bdist_wheel):
+    def finalize_options(self):
+        super().finalize_options()
+        self.root_is_pure = False
+
+
+cmdclass["bdist_wheel"] = BDistWheelCommand
+
+setup(cmdclass=cmdclass)
